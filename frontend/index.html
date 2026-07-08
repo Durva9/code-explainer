@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Code Explainer — understand every line of your AI-built project</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <header class="topbar">
+    <div class="brand">🧩 Code Explainer</div>
+    <div class="tagline">Upload your project's zip. Understand every file, every line, every "why".</div>
+  </header>
+
+  <section id="upload-screen" class="upload-screen">
+    <div class="upload-card" id="drop-zone">
+      <input type="file" id="file-input" accept=".zip" hidden />
+      <div class="upload-icon">📦</div>
+      <h2>Drop your project .zip here</h2>
+      <p>or click to browse</p>
+      <p class="hint">Works with any HTML/CSS/JS/Python project. Skips node_modules, venv, .git automatically.</p>
+    </div>
+    <div id="upload-status" class="upload-status"></div>
+    <div id="upload-spinner" class="upload-spinner hidden">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+
+    <div id="history-section" class="history-section hidden">
+      <div class="tree-label">Previously analyzed projects</div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </section>
+
+  <section id="app-screen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="project-header">
+        <h3 id="project-name">—</h3>
+        <button id="new-project-btn" class="secondary-btn">↺ New project</button>
+      </div>
+      <div id="tech-stack" class="tech-stack"></div>
+      <div class="action-row">
+        <button id="quiz-btn" class="action-btn">🧠 Quiz me</button>
+        <button id="graph-btn" class="action-btn">🕸️ Graph</button>
+        <button id="export-btn" class="action-btn">📄 Cheat sheet</button>
+      </div>
+      <div class="tree-label">Files</div>
+      <div id="file-tree" class="file-tree"></div>
+    </aside>
+
+    <main class="main-panel">
+      <div id="overview-panel" class="overview-panel">
+        <h2>Project overview</h2>
+        <p id="overview-summary"></p>
+        <div class="overview-hint">👈 Click any file on the left to see it explained line-by-line, in plain English — including why that file exists at all.</div>
+      </div>
+
+      <div id="file-panel" class="file-panel hidden">
+        <div class="file-panel-header">
+          <div>
+            <h2 id="file-path">—</h2>
+            <p id="file-purpose" class="file-purpose"></p>
+            <span id="file-complexity" class="complexity-badge"></span>
+          </div>
+        </div>
+        <div class="split-view">
+          <div class="code-column">
+            <pre><code id="code-block" class="hljs"></code></pre>
+          </div>
+          <div class="explain-column" id="explain-column">
+            <!-- explanation cards injected here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="quiz-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🧠 Quiz me</h3>
+        <button id="quiz-close" class="secondary-btn">✕</button>
+      </div>
+      <div class="quiz-progress"><span id="quiz-progress-text"></span></div>
+      <div class="quiz-body">
+        <div class="quiz-file" id="quiz-file"></div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-answer hidden" id="quiz-answer"></div>
+      </div>
+      <div class="quiz-actions">
+        <button id="quiz-reveal" class="primary-btn">Reveal answer</button>
+        <button id="quiz-next" class="secondary-btn">Next question →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="graph-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3>🕸️ Dependency graph</h3>
+        <button id="graph-close" class="secondary-btn">✕</button>
+      </div>
+      <p class="graph-hint">Lines show which files import/reference which others. Hover a node to trace its connections.</p>
+      <div id="graph-container" class="graph-container"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
